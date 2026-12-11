@@ -24,6 +24,30 @@
           "value": "这一上界为每个负下标处非零多项式的全部非零复根给出一个圆盘，圆盘半径由递推阶数和下标的绝对值确定。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three is included and index zero is excluded from testing. Both zero-initialization endpoints are included. The source convention makes the inequality automatic for a zero polynomial or empty nonzero root set.",
+        "correspondence": {
+          "conclusion": "The kth power of the complex root modulus is at most the natural quotient of the index’s absolute value by the order, coerced to a real value.",
+          "correspondence": "The forward and backward recurrences are equivalent because the coefficient on the polynomial at the final lag is one. On a nonempty finite nonzero root set the maximum inequality is equivalent to the pointwise inequality. The source assigns zero amplitude in the remaining cases, where its bound holds automatically.",
+          "definitions": "Printed page two fixes the initial values and the two forms of the integer polynomial recurrence. Equation Five dot One and the final paragraph on printed page nineteen identify the nonzero roots and fix the maximum-amplitude convention.",
+          "hypotheses": "The order is at least three and the index under test is negative. An eligible tested root is complex and nonzero and belongs to a nonzero member of the recurrence family.",
+          "reviewer": "site-review-3oboonx6mgHWgyemgs945dSjX6IEFj5Dy6Pr_2bI2qU",
+          "scope": "The target covers the first sentence of Conjecture Six dot Six independently of the second sentence about attainment and the subsequent qualitative remarks on branches. It quantifies over every negative index, including all residue classes.",
+          "source_statement": "The first sentence of Conjecture Six dot Six on printed page twenty bounds the largest nonzero complex root modulus raised to the recurrence order. For each order of at least three and every negative index, the bound is the floor of the absolute index divided by the order."
+        },
+        "dependencies": "The correspondence uses the initial values and Equations One dot Two and One dot Three, the root factorization in Equation Five dot One, the amplitude convention on printed page nineteen, the integer embedding into the complex numbers and finiteness of the roots of a nonzero polynomial.",
+        "domains": "The order is a natural number at least three, the family and test indices are integers, the polynomial coefficients are integers, the roots are complex and the tested inequalities are real.",
+        "evidence": {
+          "audit_sha256": "475130d0d09f43c6a56257bb9669afffa2525c5b94e10c9367566903c717b18d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ac6037f467067079204d046a47df5b4904b156b39279a6ace0d592de4ee0480e"
+        },
+        "nonvacuity": "The initial block extends uniquely in both directions by the recurrence. Printed page ten gives a polynomial with nonzero complex roots at the negative of twice the order, so the pointwise condition has genuine root instances.",
+        "preparer": "site-publication-791058058cc22a010f030b3ae5dedd3834230009",
+        "reviewer": "site-review-3oboonx6mgHWgyemgs945dSjX6IEFj5Dy6Pr_2bI2qU",
+        "source_sha256": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3",
+        "target_digest": "7a200c93cea655a24b249be3c8461581142e231f1ea93d05fa60d6b999c0bbeb"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "791058058cc22a010f030b3ae5dedd3834230009",
         "sha256": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7a200c93cea655a24b249be3c8461581142e231f1ea93d05fa60d6b999c0bbeb"
     }
   }
