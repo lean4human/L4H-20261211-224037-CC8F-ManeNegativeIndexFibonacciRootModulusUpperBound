@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224037-CC8F-ManeNegativeIndexFibonacciRootModulusUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 3$ and every integer $n<0$, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over the nonzero complex roots $z$ of $F_{n,k}$. Set $\\zeta_{n,k}=0$ if there are no nonzero roots or if $F_{n,k}$ is identically zero. Prove or disprove Mane’s upper bound\n$$\n\\zeta_{n,k}\\le \\left\\lfloor\\frac{|n|}{k}\\right\\rfloor .\n$$",
+          "title": "Mane’s upper bound on root moduli of negative-index generalized Fibonacci polynomials",
+          "value": "The bound would give a disk containing all nonzero complex roots of each nonvanishing polynomial at a negative index, with radius determined by the order and the absolute value of the index."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$ 和每个负整数 $n$，令 $\\zeta_{n,k}$ 为 $F_{n,k}$ 的非零复根 $z$ 的 $|z|^k$ 的最大值。如果没有非零根，或 $F_{n,k}$ 恒为零，则规定 $\\zeta_{n,k}=0$。证明或否证 Mane 提出的上界\n$$\n\\zeta_{n,k}\\le \\left\\lfloor\\frac{|n|}{k}\\right\\rfloor .\n$$",
+          "title": "Mane 关于负下标广义斐波那契多项式根模的上界猜想",
+          "value": "这一上界为每个负下标处非零多项式的全部非零复根给出一个圆盘，圆盘半径由递推阶数和下标的绝对值确定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. R. Mane"
+        ],
+        "locator": "Section Six, Conjecture Six dot Six, first sentence, on printed page twenty.",
+        "path": "README.md",
+        "prior_credit": "S. R. Mane proposed the universal upper bound in the first sentence of the conjecture.",
+        "revision": "791058058cc22a010f030b3ae5dedd3834230009",
+        "sha256": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3"
+      },
+      "state": "preparing",
+      "target_digest": "7a200c93cea655a24b249be3c8461581142e231f1ea93d05fa60d6b999c0bbeb"
+    }
+  }
 }
