@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order three is included. Section One defines polynomials from order two onward, and the first sentence of Conjecture Six dot Six sets the stronger lower limit of three.",
+      "clause": "order-and-family",
+      "conclusion": "The bound applies to the family determined by the stated initial values and recurrence at each allowed order. Universal quantification over families satisfying those data gives the same obligation.",
+      "definitions": "For each order the source uses a polynomial in one indeterminate with integer coefficients at each integer index. The Lean family has precisely that domain and codomain.",
+      "dependencies": "The integer coefficient range follows from the integer initial constants and closure under the polynomial operations in both directions of the recurrence.",
+      "hypotheses": "The order is fixed while the initial values and the recurrence constrain the whole family. Negative indices are included in the family domain.",
+      "nonvacuity": "The prescribed block contains as many consecutive initial values as the recurrence order. The forward and backward formulas extend this block to a family at every admitted order.",
+      "quantifiers": "Every integer order at least three is included. This range identifies exactly the natural orders admitted by the Lean guard.",
+      "scope_and_credit": "Mane uses the generalized Fibonacci polynomial recurrence discussed in Section One and states the order range for this bound in the first sentence of Conjecture Six dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one anchors the recurrence across zero. The bound itself is taken over strictly negative indices.",
+      "clause": "unit-initial-value",
+      "conclusion": "Evaluating the family at the integer index one gives precisely the constant polynomial used in the source recurrence.",
+      "definitions": "The right hand side is the constant polynomial one in the integer polynomial ring.",
+      "dependencies": "The conversion uses the unit of the integer polynomial ring and the ordinary integer index in the family.",
+      "hypotheses": "The Lean family must satisfy the same value at index one before the root inequality can be invoked.",
+      "nonvacuity": "The prescribed unit and the preceding zero block are mutually consistent and together seed the forward and backward recurrences.",
+      "quantifiers": "For each eligible order the prescribed unit value is at the single integer index one.",
+      "scope_and_credit": "This initialization is stated immediately after Equation One dot Two in the convention Mane adopts for the generalized Fibonacci polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints are zero and the negative of the order minus two taken as a parenthesized difference. At order three these are zero and minus one.",
+      "clause": "zero-initial-values",
+      "conclusion": "Lean assigns exactly the specified zero values and allows the recurrence to determine the values at earlier indices.",
+      "definitions": "The zero value is the identically zero polynomial over the integers. The subtraction in the lower endpoint takes place in the integers.",
+      "dependencies": "The cast of the order to an integer precedes subtraction and negation, preserving the stated signed lower endpoint.",
+      "hypotheses": "Both inequalities on the integer index are required. The upper endpoint zero belongs to the initialized block.",
+      "nonvacuity": "At each allowed order the zero block contains one fewer index than the order. Including the next index, one, supplies the complete initial block.",
+      "quantifiers": "The zero initialization is universal over the integer indices between the displayed endpoints, including both endpoints.",
+      "scope_and_credit": "Mane gives this interval of zeros adjacent to Equation One dot Two on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one is included in the Lean sum and the order is excluded. The coefficient one on the final lag permits recovery at every smaller index.",
+      "clause": "two-way-recurrence",
+      "conclusion": "The term at lag equal to the order in the forward sum has coefficient one. Moving the other terms across the equality gives the exact difference and shifted indices in Lean.",
+      "definitions": "The sum runs over the natural exponents from one through one less than the order. The monomial at each exponent multiplies the polynomial indexed by adding that exponent.",
+      "dependencies": "Only reindexing a finite sum and adding or subtracting integer polynomials are needed to pass between Equation One dot Two and Equation One dot Three.",
+      "hypotheses": "The family takes integer polynomial values and satisfies the displayed recurrence together with the full block of initial values.",
+      "nonvacuity": "Starting with the prescribed block, each forward or backward step determines one new polynomial from known values, yielding existence and uniqueness on all integer indices.",
+      "quantifiers": "The backward identity holds for every integer index. Translating the forward recurrence by the order gives this identity at each integer index.",
+      "scope_and_credit": "The recurrence anchors Mane’s polynomial family on printed page two and fixes the polynomial under discussion in the universal upper-bound sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identically zero polynomial and a polynomial without nonzero roots both have maximum amplitude set to zero in the source. The bound in each case holds because the quotient is nonnegative.",
+      "clause": "negative-index-and-nonzero-complex-roots",
+      "conclusion": "For a nonzero polynomial the factorization in Equation Five dot One identifies the nonzero roots in Mane’s definition with the nonzero roots checked by Lean.",
+      "definitions": "The coefficient map is the canonical embedding of the integers into the complex numbers. Evaluating the resulting polynomial at a nonzero complex number tests exactly the stipulated root condition.",
+      "dependencies": "A nonzero polynomial remains nonzero under the injective coefficient map. Its nonzero complex roots form a finite set, so the maximum exists when that set is nonempty.",
+      "hypotheses": "The evaluated polynomial must be nonzero, the complex candidate must be nonzero, and evaluation at that candidate must vanish.",
+      "nonvacuity": "The polynomial at the negative of twice the order has nonzero complex roots, as shown by Mane’s explicit factorization on printed page ten.",
+      "quantifiers": "For every strictly negative integer index at each allowed order the target quantifies over every eligible complex root of the indexed polynomial.",
+      "scope_and_credit": "The root set comes from Equation Five dot One and the maximum and zero convention from the final paragraph on printed page nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the absolute index is smaller than the order the quotient is zero. At multiples of the order the weak upper bound permits equality and also permits a smaller amplitude.",
+      "clause": "root-modulus-upper-bound",
+      "conclusion": "Bounding the maximum of the nonempty finite amplitude set is equivalent to bounding each of its elements. The target preserves the weak inequality and the floor of the source ratio.",
+      "definitions": "The complex norm is the root modulus and its exponent is the recurrence order. The natural quotient of the index’s absolute value by the positive order is its floor quotient.",
+      "dependencies": "The correspondence uses the real order on norms, integer absolute value, positive natural division and its real coercion. The later factorization and attainment results do not supply the universal inequality.",
+      "hypotheses": "The initial values, recurrence, negative index, nonzero polynomial, nonzero candidate and vanishing evaluation supply exactly the conditions needed for the per-root form.",
+      "nonvacuity": "Mane’s factorization at the negative of twice the order supplies a case with nonzero roots and a positive amplitude. The root inequality therefore has instances with a nonempty hypothesis set.",
+      "quantifiers": "The same weak upper bound is asserted for every negative index and every order at least three, with every nonzero complex root considered at that index.",
+      "scope_and_credit": "The inequality is Mane’s first sentence of Conjecture Six dot Six. The subsequent attainment sentence is registered as its own question, and the branch remarks concern separate behavior.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ac6037f467067079204d046a47df5b4904b156b39279a6ace0d592de4ee0480e",
+  "repository": "lean4human/L4H-20261211-224037-CC8F-ManeNegativeIndexFibonacciRootModulusUpperBound",
+  "reviewer_operation": "site-review-3oboonx6mgHWgyemgs945dSjX6IEFj5Dy6Pr_2bI2qU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript records the initial values and both recurrence forms from printed page two, the maximum and zero convention from printed page nineteen, and the complete universal inequality from the first sentence of Conjecture Six dot Six on printed page twenty. The integer polynomial family is uniquely determined. The paper’s factorization on printed page sixteen identifies the nonzero roots. Finiteness of the nonzero root set and the zero convention give the equivalence with the pointwise Lean bound at all negative indices, including indices giving zero polynomials. The paper’s subsequent attainment assertion and branch observations have their own scopes.",
+  "source_digest": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3",
+  "target_id": "proposition"
+}

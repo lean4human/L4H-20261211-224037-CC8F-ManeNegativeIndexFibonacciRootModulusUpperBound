@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $k\\ge 3$, let $(F_{m,k})_{m\\in\\mathbb Z}$ be the family of polynomials in $\\mathbb Z[x]$",
+      "id": "order-and-family",
+      "lean_fragment": "∀ (k : ℕ), 3 ≤ k →\n  ∀ (F : ℤ → Polynomial ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_{1,k}=1$",
+      "id": "unit-initial-value",
+      "lean_fragment": "F 1 = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_{m,k}=0$ for $-(k-2)\\le m\\le 0$",
+      "id": "zero-initial-values",
+      "lean_fragment": "(∀ m : ℤ, -((k : ℤ) - 2) ≤ m → m ≤ 0 → F m = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{m,k}(x)=\\sum_{j=1}^{k}x^{k-j}F_{m-j,k}(x).\n$$\nFor smaller indices it is solved backwards as\n$$\nF_{m,k}(x)=F_{m+k,k}(x)-\\sum_{j=1}^{k-1}x^jF_{m+j,k}(x).\n$$",
+      "id": "two-way-recurrence",
+      "lean_fragment": "    (∀ m : ℤ,\n      F m = F (m + (k : ℤ)) -\n        Finset.sum (Finset.Ico 1 k) (fun j : ℕ =>\n          (Polynomial.X : Polynomial ℤ) ^ j * F (m + (j : ℤ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $k\\ge 3$ and every integer $n<0$, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over the nonzero complex roots $z$ of $F_{n,k}$. Set $\\zeta_{n,k}=0$ if there are no nonzero roots or if $F_{n,k}$ is identically zero.",
+      "id": "negative-index-and-nonzero-complex-roots",
+      "lean_fragment": "∀ n : ℤ, n < 0 → F n ≠ 0 →\n      ∀ z : ℂ, z ≠ 0 →\n        ((F n).map (Int.castRingHom ℂ)).eval z = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\zeta_{n,k}\\le \\left\\lfloor\\frac{|n|}{k}\\right\\rfloor .",
+      "id": "root-modulus-upper-bound",
+      "lean_fragment": "‖z‖ ^ k ≤ ((Int.natAbs n / k : ℕ) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-791058058cc22a010f030b3ae5dedd3834230009",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the integer polynomial family by its initial block and its backward recurrence. It expresses the maximum-amplitude bound through an equivalent inequality for each nonzero complex root, accounting for Mane’s zero convention through the nonnegativity of the floor quotient.",
+      "credit": "S. R. Mane posed the universal bound in the first sentence of Conjecture Six dot Six in the fourth version of Identically vanishing k-generalized Fibonacci polynomials. The paper follows Hoggatt and Bicknell for the forward recurrence and gives the backward recurrence and the root-amplitude convention.",
+      "motivation": "Mane asks how far the nonzero complex roots of the negative-index generalized Fibonacci polynomials can lie from the origin. The proposed bound compares each root modulus raised to the recurrence order with the floor of the absolute index divided by that order.",
+      "statement": "For every integer $k\\ge 3$ and every integer $n<0$, let $\\zeta_{n,k}$ be the maximum of $|z|^k$ over the nonzero complex roots $z$ of $F_{n,k}$. Set $\\zeta_{n,k}=0$ if there are no nonzero roots or if $F_{n,k}$ is identically zero. Prove or disprove Mane’s upper bound\n$$\n\\zeta_{n,k}\\le \\left\\lfloor\\frac{|n|}{k}\\right\\rfloor .\n$$",
+      "title": "Mane’s upper bound on root moduli of negative-index generalized Fibonacci polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 目标用初值块和反向递推刻画整系数多项式族，并将最大根模量的上界写成逐个非零复根的不等式。零多项式或没有非零根时，按原文把最大根模量设为零，右侧商的下取整非负。",
+      "credit": "S. R. Mane 在《恒等于零的广义斐波那契多项式》第四版猜想六点六首句提出这一普遍上界。论文沿用 Hoggatt 和 Bicknell 的正向递推，并给出反向递推及最大根模量的约定。",
+      "motivation": "Mane 研究负下标广义斐波那契多项式的非零复根离原点有多远。他提出把每个根的模升到递推阶数次幂后，用下标的绝对值除以阶数所得商的下取整作统一上界。",
+      "statement": "对每个整数 $k\\ge 3$ 和每个负整数 $n$，令 $\\zeta_{n,k}$ 为 $F_{n,k}$ 的非零复根 $z$ 的 $|z|^k$ 的最大值。如果没有非零根，或 $F_{n,k}$ 恒为零，则规定 $\\zeta_{n,k}=0$。证明或否证 Mane 提出的上界\n$$\n\\zeta_{n,k}\\le \\left\\lfloor\\frac{|n|}{k}\\right\\rfloor .\n$$",
+      "title": "Mane 关于负下标广义斐波那契多项式根模的上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224037-CC8F-ManeNegativeIndexFibonacciRootModulusUpperBound",
+  "review_scope": {
+    "boundary_cases": "Order three is included and index zero is excluded from testing. Both zero-initialization endpoints are included. The source convention makes the inequality automatic for a zero polynomial or empty nonzero root set.",
+    "correspondence": {
+      "conclusion": "The kth power of the complex root modulus is at most the natural quotient of the index’s absolute value by the order, coerced to a real value.",
+      "correspondence": "The forward and backward recurrences are equivalent because the coefficient on the polynomial at the final lag is one. On a nonempty finite nonzero root set the maximum inequality is equivalent to the pointwise inequality. The source assigns zero amplitude in the remaining cases, where its bound holds automatically.",
+      "definitions": "Printed page two fixes the initial values and the two forms of the integer polynomial recurrence. Equation Five dot One and the final paragraph on printed page nineteen identify the nonzero roots and fix the maximum-amplitude convention.",
+      "hypotheses": "The order is at least three and the index under test is negative. An eligible tested root is complex and nonzero and belongs to a nonzero member of the recurrence family.",
+      "reviewer": "site-review-3oboonx6mgHWgyemgs945dSjX6IEFj5Dy6Pr_2bI2qU",
+      "scope": "The target covers the first sentence of Conjecture Six dot Six independently of the second sentence about attainment and the subsequent qualitative remarks on branches. It quantifies over every negative index, including all residue classes.",
+      "source_statement": "The first sentence of Conjecture Six dot Six on printed page twenty bounds the largest nonzero complex root modulus raised to the recurrence order. For each order of at least three and every negative index, the bound is the floor of the absolute index divided by the order."
+    },
+    "dependencies": "The correspondence uses the initial values and Equations One dot Two and One dot Three, the root factorization in Equation Five dot One, the amplitude convention on printed page nineteen, the integer embedding into the complex numbers and finiteness of the roots of a nonzero polynomial.",
+    "domains": "The order is a natural number at least three, the family and test indices are integers, the polynomial coefficients are integers, the roots are complex and the tested inequalities are real.",
+    "nonvacuity": "The initial block extends uniquely in both directions by the recurrence. Printed page ten gives a polynomial with nonzero complex roots at the negative of twice the order, so the pointwise condition has genuine root instances.",
+    "preparer": "site-publication-791058058cc22a010f030b3ae5dedd3834230009",
+    "reviewer": "site-review-3oboonx6mgHWgyemgs945dSjX6IEFj5Dy6Pr_2bI2qU",
+    "source_sha256": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3",
+    "target_digest": "7a200c93cea655a24b249be3c8461581142e231f1ea93d05fa60d6b999c0bbeb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "Section Six, Conjecture Six dot Six, first sentence, on printed page twenty.",
+    "path": "README.md",
+    "prior_credit": "S. R. Mane proposed the universal upper bound in the first sentence of the conjecture.",
+    "revision": "791058058cc22a010f030b3ae5dedd3834230009",
+    "sha256": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3"
+  },
+  "source_digest": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3",
+  "sources": {
+    "README.md": {
+      "sha256": "e584e31c229076e7166aaf8ca00a69125fd85c9053db4e7d900d7d7f66cfa5a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (k : ℕ), 3 ≤ k →\n  ∀ (F : ℤ → Polynomial ℤ),\n    F 1 = 1 →\n    (∀ m : ℤ, -((k : ℤ) - 2) ≤ m → m ≤ 0 → F m = 0) →\n    (∀ m : ℤ,\n      F m = F (m + (k : ℤ)) -\n        Finset.sum (Finset.Ico 1 k) (fun j : ℕ =>\n          (Polynomial.X : Polynomial ℤ) ^ j * F (m + (j : ℤ)))) →\n    ∀ n : ℤ, n < 0 → F n ≠ 0 →\n      ∀ z : ℂ, z ≠ 0 →\n        ((F n).map (Int.castRingHom ℂ)).eval z = 0 →\n        ‖z‖ ^ k ≤ ((Int.natAbs n / k : ℕ) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "7a200c93cea655a24b249be3c8461581142e231f1ea93d05fa60d6b999c0bbeb"
+  },
+  "target_id": "proposition"
+}
